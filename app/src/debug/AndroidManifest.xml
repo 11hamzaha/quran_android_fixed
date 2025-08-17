@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:installLocation="auto">
+
+  <!-- Fix for touchscreen hardware feature -->
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+  <!-- Fix for leanback feature -->
+  <uses-feature android:name="android.software.leanback" android:required="false" />
+
+  <application
+      android:banner="@mipmap/tv_banner"
+      android:icon="@drawable/debug_icon"
+      android:roundIcon="@drawable/debug_icon"
+      android:label="${app_debug_label}"
+      android:name=".DebugApplication"
+      tools:replace="android:icon,android:roundIcon,android:label,android:name">
+
+    <!-- Add the launcher activity with LEANBACK_LAUNCHER category -->
+    <activity
+        android:name=".QuranDataActivity"
+        android:configChanges="keyboardHidden|orientation|screenSize"
+        android:theme="@style/QuranToolBarDayNight"
+        android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+      </intent-filter>
+      <meta-data android:name="android.app.shortcuts"
+          android:resource="@xml/shortcuts" />
+    </activity>
+
+    <meta-data
+        android:name="firebase_crashlytics_collection_enabled"
+        android:value="false" />
+  </application>
+</manifest>
